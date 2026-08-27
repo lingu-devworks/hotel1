@@ -1,0 +1,20 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>KK RESTAURANT</h1>
+      <p>Welcome back! Log in to place your order.</p>
+    </div>
+
+    <label>
+      Username
+      <input type="text" [(ngModel)]="username" placeholder="Enter your username" />
+    </label>
+
+    <label>
+      Password
+      <input type="password" [(ngModel)]="password" placeholder="Enter your password" />
+    </label>
+
+    <button (click)="login()" class="login-button">Login</button>
+  </div>
+</div>

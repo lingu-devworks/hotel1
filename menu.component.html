@@ -1,0 +1,141 @@
+<div class="page-shell">
+  <header class="header">
+    <div class="header-brand">
+      <h1>KK RESTAURANT 🍽️</h1>
+    </div>
+    <nav class="navbar">
+      <a routerLink="/login">Login</a>
+      <a href="#about" (click)="scrollTo($event, 'about')">About Us</a>
+      <a href="#contact" (click)="scrollTo($event, 'contact')">Contact Us</a>
+      <a routerLink="/login">Logout</a>
+    </nav>
+  </header>
+
+  <section class="searchbar">
+    <input
+      type="search"
+      placeholder="Search"
+      [(ngModel)]="searchText"
+      aria-label="Search"
+    />
+  </section>
+
+  <section class="foods">
+    <h3>Breakfast 🍛🧉</h3>
+    <div class="food-grid">
+      <article class="box" *ngFor="let item of itemsByCategory('Breakfast')">
+        <img [src]="item.image" [alt]="item.name" />
+        <h4>{{ item.name }}</h4>
+        <p>Price: ₹{{ item.price }}</p>
+        <button (click)="addItem(item)">Add</button>
+      </article>
+    </div>
+  </section>
+
+  <hr />
+
+  <section class="foods">
+    <h3>Lunch 🐔🐑🍚</h3>
+    <div class="food-grid">
+      <article class="box" *ngFor="let item of itemsByCategory('Lunch')">
+        <img [src]="item.image" [alt]="item.name" />
+        <h4>{{ item.name }}</h4>
+        <p>Price: ₹{{ item.price }}</p>
+        <button (click)="addItem(item)">Add</button>
+      </article>
+    </div>
+  </section>
+
+  <hr />
+
+  <section class="foods">
+    <h3>Dinner 🍜🐔</h3>
+    <div class="food-grid">
+      <article class="box" *ngFor="let item of itemsByCategory('Dinner')">
+        <img [src]="item.image" [alt]="item.name" />
+        <h4>{{ item.name }}</h4>
+        <p>Price: ₹{{ item.price }}</p>
+        <button (click)="addItem(item)">Add</button>
+      </article>
+    </div>
+  </section>
+
+  <hr />
+
+  <section id="about" class="about">
+    <h1>About Us</h1>
+    <p>
+      Our restaurant is dedicated to serving delicious and high-quality food in a warm and welcoming environment.
+      We carefully select fresh ingredients to prepare hygienic and flavorful meals every day.
+      Our chefs focus on authentic taste and consistent quality in every dish.
+      We aim to create a comfortable space where families and friends can relax and enjoy their time.
+      Customer satisfaction is our top priority, and we always strive to exceed expectations.
+      Our friendly staff ensures quick service and a pleasant dining experience.
+      We believe in maintaining cleanliness, quality, and great value for money.
+      Visit us to enjoy memorable moments with tasty food and excellent service.
+    </p>
+  </section>
+
+  <hr />
+
+  <section id="contact" class="contact">
+    <h1>Contact Us</h1>
+    <p>KK RESTAURANT</p>
+    <p>+91 80722 43264</p>
+    <p>KKrestaurant&Gmail.Com</p>
+  </section>
+
+  <section class="cart">
+    <div class="cart-top">
+      <div class="cart-title">
+        <p class="cart-tag">🛒 Cart</p>
+        <h2>Your order is ready</h2>
+        <p class="cart-subtitle">Review the items, update quantities, and place your order.</p>
+      </div>
+      <button class="clear-btn" (click)="clearCart()" [disabled]="cart.length === 0">Clear Cart</button>
+    </div>
+
+    <div class="cart-body">
+      <div class="cart-items">
+        <div *ngIf="cart.length === 0" class="cart-empty">
+          <p>Your cart is empty. Add dishes from the menu to see them here.</p>
+        </div>
+
+        <article class="cart-item" *ngFor="let item of cart">
+          <div class="item-thumb">
+            <img [src]="item.image" [alt]="item.name" />
+          </div>
+          <div class="item-info">
+            <h4>{{ item.name }}</h4>
+            <p>₹{{ item.price }} each</p>
+          </div>
+          <div class="item-quantity">
+            <button (click)="removeItem(item)" aria-label="Decrease quantity">-</button>
+            <span>{{ item.quantity }}</span>
+            <button (click)="addItem(item)" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="item-total">₹{{ item.price * item.quantity }}</div>
+        </article>
+      </div>
+
+      <aside class="cart-summary-panel">
+        <div class="summary-card">
+          <div class="summary-line">
+            <span>Unique items</span>
+            <strong>{{ cart.length }}</strong>
+          </div>
+          <div class="summary-line">
+            <span>Total quantity</span>
+            <strong>{{ totalItems }}</strong>
+          </div>
+          <div class="summary-line total-line">
+            <span>Order total</span>
+            <strong>₹{{ totalPrice }}</strong>
+          </div>
+          <p class="summary-note">Taxes and delivery fees will be shown after you place the order.</p>
+          <button class="order-btn" (click)="orderAll()" [disabled]="cart.length === 0">Place Order</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
